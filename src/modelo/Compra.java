@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import enumeraciones.EstadoCompra;
+import enumeraciones.EstadoCompra;  
 
 public class Compra {
 
@@ -17,12 +17,12 @@ public class Compra {
     private final List<Boleto> boletos;  
     private Pago pago;                                       
 
-    Compra(int idCompra, Comprador comprador) {
+    public Compra(int idCompra, LocalDateTime localDateTime, double d, EstadoCompra pendiente, Comprador comprador) {
         this.idCompra = idCompra;
         this.comprador = comprador;
         this.boletos = new ArrayList<>();
-        this.fecha = LocalDateTime.now();
-        this.estado = EstadoCompra.PENDIENTE;
+        this.fecha = localDateTime;
+        this.estado = pendiente;
         this.total = 0.0;
     }
 

@@ -66,8 +66,7 @@ public class Main {
         b1.bloquear();
         b2.bloquear();
 
-        Compra compra = new Compra(500, LocalDateTime.now(), 115.0, EstadoCompra.Pendiente);
-        System.out.println("Total calculado: $" + compra.calcularTotal());
+        Compra compra = new Compra(500, LocalDateTime.now(), 0.0, EstadoCompra.PENDIENTE, comprador);   
 
         IPagador formaDePago = new PagoTarjeta();
         Pago pago = new Pago(900, 115.0, LocalDateTime.now(), "Pendiente", formaDePago);
@@ -93,14 +92,14 @@ public class Main {
                 LocalDateTime.now(),
                 LocalDateTime.now().plusHours(24),
                 "Pendiente",
-                1
+                1, comprador
         );
         boolean reservado = reserva.crearReserva(1);
         System.out.println("Reserva creada: " + reservado);
         System.out.println("\n");
 
         System.out.println("5. Solicitud de devolucion de boletos");
-        SolicitudDevolucion solicitud = new SolicitudDevolucion(800, "Imprevisto personal, no puedo asistir al concierto", "DEVOLUCION", "Pendiente", LocalDateTime.now());
+        SolicitudDevolucion solicitud = new SolicitudDevolucion(800, "Imprevisto personal, no puedo asistir al concierto", "DEVOLUCION", "Pendiente", LocalDateTime.now(), comprador);
         solicitud.crearSolicitud();
         solicitud.registrarOpcion(TipoBoleto.General);
         System.out.println("Solicitud de devolucion registrada.");

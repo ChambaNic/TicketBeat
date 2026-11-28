@@ -19,8 +19,8 @@ public class SolicitudDevolucion {
     private Compra compra;
     private Boleto boleto;
 
-    public SolicitudDevolucion(int idSolicitud, String motivo, String tipoSolicitud, String estado, LocalDateTime fechaSolicitada) {
-        this.comprador = null;
+    public SolicitudDevolucion(int idSolicitud, String motivo, String tipoSolicitud, String estado, LocalDateTime fechaSolicitada, Comprador comprador) {
+        this.comprador = comprador;
         this.idSolicitud = idSolicitud;
         this.motivo = motivo;
         this.tipoSolicitud = tipoSolicitud;

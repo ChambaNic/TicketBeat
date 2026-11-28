@@ -1,8 +1,7 @@
 package modelo;
 
-import interfaces.IPoliticaDevolucion;
 
-public class PoliticaDevolucion implements IPoliticaDevolucion {
+public class PoliticaDevolucion {
 
     private int idPolitica;
     private int plazoDias;
@@ -15,17 +14,16 @@ public class PoliticaDevolucion implements IPoliticaDevolucion {
         this.permiteDevolucion = permiteDevolucion;
         this.permiteIntercambio = permiteIntercambio;
     }
-
-    @Override
+    
     public boolean esDevolucionPermitida() {
         return permiteDevolucion;
     }
 
-    @Override
     public boolean esIntercambioPermitido() {
         return permiteIntercambio;
     }
 
     public int getIdPolitica() { return idPolitica; }
     public int getPlazoDias() { return plazoDias; }
+    
 }
