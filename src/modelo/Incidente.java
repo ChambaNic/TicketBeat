@@ -13,28 +13,35 @@ public class Incidente {
     private final Comprador comprador;
     private Reserva reserva;
 
-    public Incidente(int idIncidente, String descripcion, Comprador comprador) {
+    public Incidente(int idIncidente, String descripcion, LocalDateTime fechaReporte, String estado, String solucion, Comprador comprador) {
         this.idIncidente = idIncidente;
         this.descripcion = descripcion;
+        this.fechaReporte = fechaReporte;
         this.comprador = comprador;
-        this.fechaReporte = LocalDateTime.now();
-        this.estado = "ABIERTO";
-        this.solucion = "";
-        if (comprador != null) {
-            comprador.registrarIncidente(this);  
-        }
+        this.estado = estado;
+        this.solucion = solucion;
     }
 
-    public void asociarReserva(Reserva reserva) { this.reserva = reserva; }
+    public void resolver() {
+        this.estado = "Resuelto";
+    }
 
-    void setEstado(String estado)     { this.estado = estado; }
-    void setSolucion(String solucion) { this.solucion = solucion; }
+    public void escalar() {
+        this.estado = "Escalado";
+    }
 
-    public int getIdIncidente()             { return idIncidente; }
-    public String getDescripcion()          { return descripcion; }
-    public LocalDateTime getFechaReporte()  { return fechaReporte; }
-    public String getEstado()               { return estado; }
-    public String getSolucion()             { return solucion; }
-    public Comprador getComprador()         { return comprador; }
-    public Reserva getReserva()             { return reserva; }
+    public void dejarPendiente() {
+        this.estado = "Pendiente";
+    }
+
+    public void operation() {
+    }
+
+    public int getIdIncidente() { return idIncidente; }
+    public String getDescripcion() { return descripcion; }
+    public LocalDateTime getFechaReporte() { return fechaReporte; }
+    public String getEstado() { return estado; }
+    public String getSolucion() { return solucion; }
+    public Comprador getComprador() { return comprador; }
+    public Reserva getReserva() { return reserva; }
 }

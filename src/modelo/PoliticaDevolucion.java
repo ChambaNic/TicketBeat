@@ -1,7 +1,6 @@
 package modelo;
 
 import interfaces.IPoliticaDevolucion;
-import java.time.LocalDateTime;
 
 public class PoliticaDevolucion implements IPoliticaDevolucion {
 
@@ -27,11 +26,6 @@ public class PoliticaDevolucion implements IPoliticaDevolucion {
         return permiteIntercambio;
     }
 
-    // Verifica que la solicitud entre dentro del plazo en dias de la politica. 
-    public boolean dentroDelPlazo(LocalDateTime fechaCompra, LocalDateTime fechaSolicitud) {
-        return !fechaSolicitud.isAfter(fechaCompra.plusDays(plazoDias));
-    }
-
     public int getIdPolitica() { return idPolitica; }
-    public int getPlazoDias()   { return plazoDias; }
+    public int getPlazoDias() { return plazoDias; }
 }

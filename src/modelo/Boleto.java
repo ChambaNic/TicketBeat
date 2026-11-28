@@ -7,77 +7,38 @@ public class Boleto {
     private int idBoleto;
     private TipoBoleto tipo;
     private double precio;
+    private int cantidad;
     private EstadoBoleto estado;
     
 
-    public Boleto(int idBoleto, TipoBoleto tipo, double precio, EstadoBoleto estado) {
+    public Boleto(int idBoleto, TipoBoleto tipo, double precio, int cantidad, EstadoBoleto estado) {
         this.idBoleto = idBoleto;
         this.tipo = tipo;
         this.precio = precio;
+        this.cantidad = cantidad;
         this.estado = estado;
     }
     
 
-    public Boleto(){
-        this.estado = EstadoBoleto.Disponible;
+    public void bloquear() {
+        this.estado = EstadoBoleto.Reservado;
     }
-
-    public boolean reservar() {
-        if (estado == EstadoBoleto.Disponible) {
-            estado = EstadoBoleto.Reservado;
-            return true;
-        }
-        return false;
-    }
-
-    public boolean vender() {
-        if (estado == EstadoBoleto.Disponible || estado == EstadoBoleto.Reservado) {
-            estado = EstadoBoleto.Vendido;
-            return true;
-        }
-        return false;
+    
+    public void vender() {
+        this.estado = EstadoBoleto.Vendido;
     }
 
     public void liberar() {
-        if (estado == EstadoBoleto.Reservado) {
-            estado = EstadoBoleto.Disponible;
-        }
+        this.estado = EstadoBoleto.Disponible;
     }
 
     public void cancelar() {
-        estado = EstadoBoleto.Cancelado;
+        this.estado = EstadoBoleto.Cancelado;
     }
 
-    public int getIdBoleto() {
-        return idBoleto;
-    }
-
-    public void setIdBoleto(int idBoleto) {
-        this.idBoleto = idBoleto;
-    }
-
-    public TipoBoleto getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(TipoBoleto tipo) {
-        this.tipo = tipo;
-    }
-
-    public double getPrecio() {
-        return precio;
-    }
-
-    public void setPrecio(double precio) {
-        this.precio = precio;
-    }
-
-    public EstadoBoleto getEstado() {
-        return estado;
-    }
-
-    public void setEstado(EstadoBoleto estado) {
-        this.estado = estado;
-    }
-
+    public int getIdBoleto() { return idBoleto; }
+    public TipoBoleto getTipo() { return tipo; }
+    public double getPrecio() { return precio; }
+    public int getCantidad() { return cantidad; }
+    public EstadoBoleto getEstado() { return estado; }
 }

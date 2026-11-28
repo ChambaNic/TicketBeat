@@ -2,7 +2,6 @@ package modelo;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Collections;
 
 public class Organizador {
 
@@ -20,22 +19,24 @@ public class Organizador {
     }
 
     public void definirPolitica(PoliticaDevolucion politica) {
-        if (politica == null) return;
-        politicas.add(politica);
-        System.out.println(" El organizador" + politica.getIdPolitica() + " registro una nueva politica.");
+        if (politica != null) {
+            this.politicas.add(politica);
+            System.out.println(" El organizador" + politica.getIdPolitica() + " registro una nueva politica.");
+        }
     }
 
 
     public void definirRestriccion(RestriccionCompra restriccion) {
-        if (restriccion == null) return;
-        restricciones.add(restriccion);
-        System.out.println(" El organizador" + restriccion.getIdRestriccion() + " registro una nueva restriccion.");
+        if (restriccion != null) {
+            this.restricciones.add(restriccion);
+            System.out.println(" El organizador" + restriccion.getIdRestriccion() + " registro una nueva restriccion.");
+        }
     }
 
     public int getIdOrganizador() { return idOrganizador; }
-    public String getNombre()     { return nombre; }
-    public String getCorreo()     { return correo; }
-    public List<PoliticaDevolucion> getPoliticas()     { return Collections.unmodifiableList(politicas); }
-    public List<RestriccionCompra> getRestricciones()  { return Collections.unmodifiableList(restricciones); }
+    public String getNombre() { return nombre; }
+    public String getCorreo() { return correo; }
+    public List<PoliticaDevolucion> getPoliticas() { return politicas; }
+    public List<RestriccionCompra> getRestricciones() { return restricciones; }
 }
 

@@ -9,58 +9,34 @@ public class Funcion {
     private LocalDateTime fecha;
     private String localidad;
     private String estado;
-    private List<Boleto> boletos = new ArrayList<>();
+    private List<Boleto> boletos;
 
     public Funcion(int idFuncion, LocalDateTime fecha, String localidad, String estado) {
         this.idFuncion = idFuncion;
         this.fecha = fecha;
         this.localidad = localidad;
         this.estado = estado;
-    }
-
-    public Funcion() {
         this.boletos = new ArrayList<>();
     }
 
-    public void agregarBoleto(Boleto boleto) {
-        if (boleto != null) {
-            boletos.add(boleto);
+    public boolean verificarDisponibilidad(int cantidad) {
+        if (cantidad <= 0) {
+            return false;
+        }
+        return cantidad <= boletos.size();
+    }
+
+    public void actualizarCupo(int cantidad) {
+        if (cantidad >= 0 && cantidad <= boletos.size()) {
+            for (int i = 0; i < cantidad; i++) {
+                boletos.get(i).bloquear();
+            }
         }
     }
 
-    public int getIdFuncion() {
-        return idFuncion;
-    }
-
-    public LocalDateTime getFecha() {
-        return fecha;
-    }
-
-    public void setFecha(LocalDateTime fecha) {
-        this.fecha = fecha;
-    }
-
-    public String getLocalidad() {
-        return localidad;
-    }
-
-    public void setLocalidad(String localidad) {
-        this.localidad = localidad;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-
-    void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    public List<Boleto> getBoletos() {
-        return boletos;
-    }
-
-    public void setBoletos(List<Boleto> boletos) {
-        this.boletos = boletos;
-    }
+    public int getIdFuncion() { return idFuncion; }
+    public LocalDateTime getFecha() { return fecha; }
+    public String getLocalidad() { return localidad; }
+    public String getEstado() { return estado; }
+    public List<Boleto> getBoletos() { return boletos; }
 }

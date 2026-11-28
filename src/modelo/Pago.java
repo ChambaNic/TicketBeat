@@ -3,7 +3,7 @@ package modelo;
 import java.time.LocalDateTime;
 
 import interfaces.IPagador;
-import servicios.PagoServicio;
+
 
 public class Pago {
 
@@ -11,45 +11,31 @@ public class Pago {
     private double monto;
     private LocalDateTime fecha;
     private String estado;
+    private IPagador pagador;
 
-    private final PagoServicio servicio;
 
-    public Pago(int idPago, double monto, IPagador pagador) {
+    public Pago(int idPago, double monto, LocalDateTime fecha, String estado, IPagador pagador) {
         this.idPago = idPago;
         this.monto = monto;
-        this.fecha = LocalDateTime.now();
-        this.estado = "PENDIENTE";
-        this.servicio = new PagoServicio(pagador);
+        this.fecha = fecha;
+        this.estado = estado;
+        this.pagador = pagador;
     }
 
     public boolean procesarPago() {
-        boolean exito = servicio.ejecutarPago(monto);
-        this.estado = exito ? "PAGADO" : "RECHAZADO";
-        this.fecha = LocalDateTime.now();
-        return exito;
+        boolean aprobado = pagador != null && pagador.pagar(this.monto);
+        this.estado = aprobado ? "Aprobado" : "Rechazado";
+        return aprobado;
     }
 
     public boolean reembolsar() {
-        if (!"PAGADO".equals(estado)) return false;
-        this.estado = "REEMBOLSADO";
+        this.estado = "Cancelado";
         System.out.println("Se ha realizado un reembolso de $" + monto + ".");
         return true;
     }
 
-    public int getIdPago(){ 
-        return idPago; 
-    }
-    
-    public double getMonto(){ 
-        return monto; 
-    }
-    
-    public LocalDateTime getFecha(){ 
-        return fecha; 
-    }
-    
-    public String getEstado(){ 
-        return estado;
-    }
-
+    public int getIdPago() { return idPago; }
+    public double getMonto() { return monto; }
+    public LocalDateTime getFecha() { return fecha; }
+    public String getEstado() { return estado; }
 }

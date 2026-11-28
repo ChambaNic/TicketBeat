@@ -17,9 +17,8 @@ public class RestriccionCompra {
         return cantidad > 0 && cantidad <= maxBoletosPorUsuario;
     }
 
-    public int getIdRestriccion()        { return idRestriccion; }
+    public int getIdRestriccion() { return idRestriccion; }
     public int getMaxBoletosPorUsuario() { return maxBoletosPorUsuario; }
-    public boolean isActiva()            { return activa; }
-    public void setActiva(boolean activa){ this.activa = activa; }
+    public boolean isActiva() { return activa; }
 }
 

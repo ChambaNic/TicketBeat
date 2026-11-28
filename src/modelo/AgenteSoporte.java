@@ -14,22 +14,15 @@ public class AgenteSoporte {
     }
 
     public void atenderIncidente(Incidente incidente) {
-        if (incidente == null) return;
-        incidente.setEstado("EN_ATENCION");
-        System.out.println("El agente de soporte " + nombre + " atiende el incidente # " + incidente.getIdIncidente());
-    }
-
-    public void escalarIncidente(Incidente incidente) {
-        if (incidente == null) return;
-        incidente.setEstado("ESCALADO");
-        System.out.println("El agente de soporte " + nombre + " escalo el incidente # " + incidente.getIdIncidente() + " a la administracion del evento.");
-        if (administracion != null) {
-            administracion.recibirIncidente(incidente);
+        if (incidente != null) {
+            incidente.resolver();
         }
     }
 
-    void setAdministracion(AdministracionEvento administracion) {
-        this.administracion = administracion;
+    public void escalarIncidente(Incidente incidente) {
+        if (incidente != null) {
+            incidente.escalar();
+        }
     }
 
     public int getIdAgente()                       { return idAgente; }
